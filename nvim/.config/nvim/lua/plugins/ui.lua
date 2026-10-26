@@ -74,8 +74,8 @@ return {
 		opts = {
 			-- 使用深色的 mocha 风味（本配置只维护这一套暗色）。
 			flavour = "mocha",
-			-- 使用不透明编辑区，避免代码与终端底色、文件树背景混在一起。
-			transparent_background = false,
+			-- 让终端底层透出毛玻璃；编辑区和文件树由下方高亮组单独保持实色。
+			transparent_background = true,
 			-- 注释保持直立，减少细字在终端渲染时的发虚感。
 			styles = { comments = {} },
 			-- 浮动窗口保持不透明（保证可读），但不填充实心底色，避免完全遮挡下层内容。
@@ -122,9 +122,9 @@ return {
 					NeoTreeNormal = { fg = colors.text, bg = colors.mantle },
 					NeoTreeNormalNC = { fg = colors.subtext1, bg = colors.mantle },
 					NeoTreeEndOfBuffer = { fg = colors.mantle, bg = colors.mantle },
-					NeoTreeWinSeparator = { fg = colors.surface1, bg = colors.mantle },
+					NeoTreeWinSeparator = { fg = colors.surface1, bg = "NONE" },
 					-- 分屏线与浮窗边框清晰可见，浮窗保持不透明。
-					WinSeparator = { fg = colors.surface2, bg = colors.base },
+					WinSeparator = { fg = colors.surface2, bg = "NONE" },
 					FloatBorder = { fg = colors.mauve, bg = colors.mantle },
 					NormalFloat = { fg = colors.text, bg = colors.mantle },
 					NeoTreeFloatBorder = { fg = colors.mauve, bg = colors.mantle },
