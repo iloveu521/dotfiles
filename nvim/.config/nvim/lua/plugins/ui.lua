@@ -74,8 +74,10 @@ return {
 		opts = {
 			-- 使用深色的 mocha 风味（本配置只维护这一套暗色）。
 			flavour = "mocha",
-			-- 全局透明背景，让编辑器与终端底色融合。
-			transparent_background = true,
+			-- 使用不透明编辑区，避免代码与终端底色、文件树背景混在一起。
+			transparent_background = false,
+			-- 注释保持直立，减少细字在终端渲染时的发虚感。
+			styles = { comments = {} },
 			-- 浮动窗口保持不透明（保证可读），但不填充实心底色，避免完全遮挡下层内容。
 			float = { transparent = false, solid = false },
 			-- 覆盖官方调色板，让主题色与配置中硬编码的颜色值一致。
@@ -104,22 +106,34 @@ return {
 			-- 在调色板基础上微调若干高亮组，集中处理透明与强调色。
 			custom_highlights = function(colors)
 				return {
-					-- 主窗口背景交给终端（NONE 表示不绘制背景）。
-					Normal = { bg = "NONE" },
-					-- 非当前窗口同样透明，多分屏时不出现底色差异。
-					NormalNC = { bg = "NONE" },
-					-- 符号列透明，Git/诊断标记直接浮在终端背景上。
-					SignColumn = { bg = "NONE" },
-					-- 缓冲区末尾的 ~ 行不绘制背景，视觉上更干净。
-					EndOfBuffer = { bg = "NONE" },
-					-- 普通文本不支持 blend；使用预混合紫色背景，同时保留原有语法前景色。
-					Visual = { bg = "#524a76" },
-					-- 分屏分隔线用 surface1：弱化存在感但仍可辨识。
-					WinSeparator = { fg = colors.surface1, bg = "NONE" },
-					-- 浮动窗口边框用 mauve、底色用 mantle，让浮层与编辑区区分开。
+					-- 编辑区使用不透明 base，符号列与编辑文字保持同一底色。
+					Normal = { fg = colors.text, bg = colors.base },
+					NormalNC = { fg = colors.text, bg = colors.base },
+					SignColumn = { bg = colors.base },
+					EndOfBuffer = { fg = colors.surface0, bg = colors.base },
+					-- 光标行与行号增强对比，便于快速定位。
+					CursorLine = { bg = colors.surface0 },
+					LineNr = { fg = colors.overlay1, bg = colors.base },
+					CursorLineNr = { fg = colors.yellow, bg = colors.surface0, bold = true },
+					-- 注释提亮并取消斜体，避免细字显得发灰。
+					Comment = { fg = colors.subtext0, italic = false },
+					["@comment"] = { fg = colors.subtext0, italic = false },
+					-- 文件树用较深的 mantle，与编辑区形成稳定的明暗分层。
+					NeoTreeNormal = { fg = colors.text, bg = colors.mantle },
+					NeoTreeNormalNC = { fg = colors.subtext1, bg = colors.mantle },
+					NeoTreeEndOfBuffer = { fg = colors.mantle, bg = colors.mantle },
+					NeoTreeWinSeparator = { fg = colors.surface1, bg = colors.mantle },
+					-- 分屏线与浮窗边框清晰可见，浮窗保持不透明。
+					WinSeparator = { fg = colors.surface2, bg = colors.base },
 					FloatBorder = { fg = colors.mauve, bg = colors.mantle },
-					-- 浮动窗口背景统一为 mantle，保证浮层内容可读。
-					NormalFloat = { bg = colors.mantle },
+					NormalFloat = { fg = colors.text, bg = colors.mantle },
+					NeoTreeFloatBorder = { fg = colors.mauve, bg = colors.mantle },
+					-- 补全菜单加深底色并突出当前候选项。
+					Pmenu = { fg = colors.text, bg = colors.mantle },
+					PmenuSel = { fg = colors.text, bg = colors.surface1, bold = true },
+					PmenuBorder = { fg = colors.surface2, bg = colors.mantle },
+					-- 选中文本仍使用主题紫色强调。
+					Visual = { bg = "#524a76" },
 					-- 新增行标记用 teal，与下面 gitsigns 的左侧竖条配合。
 					GitSignsAdd = { fg = colors.teal },
 					-- 诊断正常（Ok）也用 teal，正向状态统一一种颜色。
