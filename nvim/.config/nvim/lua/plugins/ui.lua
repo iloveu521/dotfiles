@@ -74,12 +74,12 @@ return {
 		opts = {
 			-- 使用深色的 mocha 风味（本配置只维护这一套暗色）。
 			flavour = "mocha",
-			-- 让终端底层透出毛玻璃；编辑区和文件树由下方高亮组单独保持实色。
+			-- 所有编辑面板保持透明，让终端 Acrylic 毛玻璃透出来。
 			transparent_background = true,
 			-- 注释保持直立，减少细字在终端渲染时的发虚感。
 			styles = { comments = {} },
-			-- 浮动窗口保持不透明（保证可读），但不填充实心底色，避免完全遮挡下层内容。
-			float = { transparent = false, solid = false },
+			-- 浮动窗口也保持透明，靠边框区分层级。
+			float = { transparent = true, solid = false },
 			-- 覆盖官方调色板，让主题色与配置中硬编码的颜色值一致。
 			color_overrides = {
 				-- 只改 mocha 这一套；其余风味保持官方取值。
@@ -106,32 +106,32 @@ return {
 			-- 在调色板基础上微调若干高亮组，集中处理透明与强调色。
 			custom_highlights = function(colors)
 				return {
-					-- 编辑区使用不透明 base，符号列与编辑文字保持同一底色。
-					Normal = { fg = colors.text, bg = colors.base },
-					NormalNC = { fg = colors.text, bg = colors.base },
-					SignColumn = { bg = colors.base },
-					EndOfBuffer = { fg = colors.surface0, bg = colors.base },
+					-- 编辑区、符号列与空行都透出终端毛玻璃，不铺实色底。
+					Normal = { fg = colors.text, bg = "NONE" },
+					NormalNC = { fg = colors.text, bg = "NONE" },
+					SignColumn = { bg = "NONE" },
+					EndOfBuffer = { fg = colors.surface0, bg = "NONE" },
 					-- 光标行与行号增强对比，便于快速定位。
 					CursorLine = { bg = colors.surface0 },
-					LineNr = { fg = colors.overlay1, bg = colors.base },
+					LineNr = { fg = colors.overlay1, bg = "NONE" },
 					CursorLineNr = { fg = colors.yellow, bg = colors.surface0, bold = true },
 					-- 注释提亮并取消斜体，避免细字显得发灰。
 					Comment = { fg = colors.subtext0, italic = false },
 					["@comment"] = { fg = colors.subtext0, italic = false },
-					-- 文件树用较深的 mantle，与编辑区形成稳定的明暗分层。
-					NeoTreeNormal = { fg = colors.text, bg = colors.mantle },
-					NeoTreeNormalNC = { fg = colors.subtext1, bg = colors.mantle },
-					NeoTreeEndOfBuffer = { fg = colors.mantle, bg = colors.mantle },
+					-- 文件树也保持透明，和编辑区使用同一层毛玻璃底。
+					NeoTreeNormal = { fg = colors.text, bg = "NONE" },
+					NeoTreeNormalNC = { fg = colors.subtext1, bg = "NONE" },
+					NeoTreeEndOfBuffer = { fg = colors.surface0, bg = "NONE" },
 					NeoTreeWinSeparator = { fg = colors.surface1, bg = "NONE" },
-					-- 分屏线与浮窗边框清晰可见，浮窗保持不透明。
+					-- 分屏实线和浮窗边框负责勾边，窗口本身不铺实色底。
 					WinSeparator = { fg = colors.surface2, bg = "NONE" },
-					FloatBorder = { fg = colors.mauve, bg = colors.mantle },
-					NormalFloat = { fg = colors.text, bg = colors.mantle },
-					NeoTreeFloatBorder = { fg = colors.mauve, bg = colors.mantle },
-					-- 补全菜单加深底色并突出当前候选项。
-					Pmenu = { fg = colors.text, bg = colors.mantle },
+					FloatBorder = { fg = colors.mauve, bg = "NONE" },
+					NormalFloat = { fg = colors.text, bg = "NONE" },
+					NeoTreeFloatBorder = { fg = colors.mauve, bg = "NONE" },
+					-- 补全菜单透出毛玻璃，当前候选仍用底色强调。
+					Pmenu = { fg = colors.text, bg = "NONE" },
 					PmenuSel = { fg = colors.text, bg = colors.surface1, bold = true },
-					PmenuBorder = { fg = colors.surface2, bg = colors.mantle },
+					PmenuBorder = { fg = colors.surface2, bg = "NONE" },
 					-- 选中文本仍使用主题紫色强调。
 					Visual = { bg = "#524a76" },
 					-- 新增行标记用 teal，与下面 gitsigns 的左侧竖条配合。
