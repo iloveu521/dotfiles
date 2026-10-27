@@ -8,7 +8,7 @@ rainbow-delimiters.nvim（嵌套括号按层级上色）。目标是在不依赖
 加载时机：两者都按 Buffer 事件惰性加载（BufReadPre/BufNewFile 与
 BufReadPost/BufNewFile），只有打开或新建文件时才启动，不拖慢首屏。
 
-在整体配置中的地位：与 ui.lua 共用同一套强调色（mauve / pink / blue / teal），
+在整体配置中的地位：与 ui.lua 共用 Dark Modern 强调色（青绿 / 蓝 / 紫），
 属于纯显示层插件，不修改缓冲区内容。
 ]]
 
@@ -60,10 +60,10 @@ return {
         },
         -- 颜色按嵌套层级循环取用。
         style = {
-          -- 第 1 层：mauve，与主题主强调色一致。
-          { fg = '#b4a0ff' },
-          -- 第 2 层：catppuccin pink；两层交替足以区分内外层。
-          { fg = '#f38ba8' },
+          -- 第 1 层：Dark Modern 青绿。
+          { fg = '#4ec9b0' },
+          -- 第 2 层：Dark Modern 紫色。
+          { fg = '#d2a8ff' },
         },
         -- 复用上面的排除表，避免在浮层与终端里画框线。
         exclude_filetypes = excluded,
@@ -92,7 +92,7 @@ return {
     event = { 'BufReadPost', 'BufNewFile' },
     main = 'rainbow-delimiters.setup',  -- 插件主模块名与仓库名不同，显式声明以便正确加载并注入 opts
     opts = {
-      -- 按嵌套层级循环使用的高亮组名；catppuccin 不提供这些组，由下面的 config 注册。
+      -- 按嵌套层级循环使用的高亮组名，由下面的 config 注册。
       highlight = {
         -- 顺序即层级顺序：蓝 -> 紫 -> 青 -> 绿，用尽后从头循环。
         'RainbowDelimiterBlue',
@@ -103,16 +103,16 @@ return {
     },
     -- 自定义 config：先注册高亮组再 setup，保证首帧就有颜色。
     config = function(_, opts)
-      -- 把四个高亮组映射到本配置的调色板，与主题保持一致。
+      -- 把四个高亮组映射到 Dark Modern 调色板，与主题保持一致。
       local colors = {
-        -- 与主题 blue 同值。
-        RainbowDelimiterBlue = '#89b4fa',
-        -- mauve，主题主强调色。
-        RainbowDelimiterViolet = '#b4a0ff',
-        -- sapphire，偏青的次级蓝。
-        RainbowDelimiterCyan = '#74c7ec',
-        -- teal，与新增标记、光标拖尾共用同一色。
-        RainbowDelimiterGreen = '#5de4c7',
+        -- Dark Modern 蓝色。
+        RainbowDelimiterBlue = '#79c0ff',
+        -- Dark Modern 紫色。
+        RainbowDelimiterViolet = '#d2a8ff',
+        -- Dark Modern 青绿。
+        RainbowDelimiterCyan = '#4ec9b0',
+        -- Dark Modern 绿色。
+        RainbowDelimiterGreen = '#7ee787',
       }
       -- 遍历映射表，逐个注册高亮组。
       for group, color in pairs(colors) do
