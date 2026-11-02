@@ -27,6 +27,24 @@ function M.setup()
 	-- gg：明确回到文件第一行第 1 列，不受默认 startofline=false 影响。
 	map("n", "gg", "gg0", { silent = true, nowait = true, desc = "Go to first line start" })
 
+	-- Alt+IJKL 在普通、插入、可视、终端模式中统一表示上、左、下、右。
+	map("n", "<M-i>", "gk", { silent = true, desc = "Move up" })
+	map("n", "<M-j>", "h", { silent = true, desc = "Move left" })
+	map("n", "<M-k>", "gj", { silent = true, desc = "Move down" })
+	map("n", "<M-l>", "l", { silent = true, desc = "Move right" })
+	map("i", "<M-i>", "<Up>", { desc = "Move up" })
+	map("i", "<M-j>", "<Left>", { desc = "Move left" })
+	map("i", "<M-k>", "<Down>", { desc = "Move down" })
+	map("i", "<M-l>", "<Right>", { desc = "Move right" })
+	map("v", "<M-i>", "gk", { silent = true, desc = "Extend selection up" })
+	map("v", "<M-j>", "h", { silent = true, desc = "Extend selection left" })
+	map("v", "<M-k>", "gj", { silent = true, desc = "Extend selection down" })
+	map("v", "<M-l>", "l", { silent = true, desc = "Extend selection right" })
+	map("t", "<M-i>", "<Up>", { desc = "Terminal history up" })
+	map("t", "<M-j>", "<Left>", { desc = "Terminal cursor left" })
+	map("t", "<M-k>", "<Down>", { desc = "Terminal history down" })
+	map("t", "<M-l>", "<Right>", { desc = "Terminal cursor right" })
+
 	-- Alt+U/O 跳到行首/行尾，Alt+Shift+J/L 按单词向左/向右移动。
 	-- <M-u>：normal 与 visual 模式；跳到行首第一个非空白字符（^）。
 	map({ "n", "v" }, "<M-u>", "^", { silent = true, desc = "Move to line start" })
@@ -96,6 +114,8 @@ function M.setup()
 	map("x", "c", '"_c', { silent = true, desc = "Change selection without yanking" })
 	-- jk：insert 模式；连按两键退出插入，比伸手按 <Esc> 省力，正常打字节奏几乎不会误触。
 	map("i", "jk", "<Esc>", { silent = true, desc = "Leave insert mode" })
+	-- jk exits Visual mode without changing the selection.
+	map("v", "jk", "<Esc>", { silent = true, desc = "Leave visual mode" })
 	-- <：visual 模式；左缩进一级后用 gv 重新选中，可以连续按。
 	map("v", "<", "<gv", { silent = true, desc = "Indent left and retain selection" })
 	-- >：visual 模式；右缩进一级后保留选择，同理可连续按。
