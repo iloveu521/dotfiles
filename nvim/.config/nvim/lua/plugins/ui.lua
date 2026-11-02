@@ -1,17 +1,17 @@
 --[[
 lua/plugins/ui.lua — 界面外观类插件 spec
 
-范围：配色 catppuccin、光标拖尾 smear-cursor、图标 nvim-web-devicons、状态栏
+范围：配色 Dark Modern、光标拖尾 smear-cursor、图标 nvim-web-devicons、状态栏
 lualine、标签栏 bufferline、按键提示 which-key，以及消息系统 nvim-notify + noice。
 
 加载时机：本文件在启动时被 plugins/init.lua require，但自身只返回 spec 表。
-catppuccin 用 lazy = false + priority = 1000 强制最先 setup 并立即生效；
+Dark Modern 用 lazy = false + priority = 1000 强制最先 setup 并立即生效；
 smear-cursor / lualine / bufferline / which-key / noice 用 event = 'VeryLazy'，
 首屏渲染完成后才加载；nvim-web-devicons、nui、nvim-notify 用 lazy = true，
 等别的插件依赖它们时再加载。
 
-在整体配置中的地位：纯显示层，不参与补全/LSP 等功能逻辑；这里的调色板
-（base/mantle/mauve/teal 等）与 guides.lua 中硬编码的高亮色刻意保持一致。
+在整体配置中的地位：纯显示层，不参与补全/LSP 等功能逻辑；分隔线和 guides.lua
+共用 Dark Modern 的青绿、蓝紫强调色。
 ]]
 
 -- lualine 自定义组件：把 core.project 识别到的项目渲染成“图标 + 名称”。
@@ -64,77 +64,33 @@ local statusline_diff = {
 
 -- 以下是本模块的插件 spec 列表，交给 lazy.nvim 调度。
 return {
-	-- 配色主题：统一界面配色，并作为 lualine/bufferline 等插件的主题来源。
+	-- 配色主题：使用 VS Code Dark Modern，并让整个 TUI 透出终端 Acrylic。
 	{
-		"catppuccin/nvim",
-		name = "catppuccin", -- 仓库名与 Lua 模块名不同，显式声明插件名，require('catppuccin') 才可用
-		priority = 1000, -- 最高优先级：确保配色在其它插件读取主题之前就绪
-		lazy = false, -- 禁用懒加载：主题必须在首帧生效，否则会先闪一下默认配色
-		-- 以下选项经 lazy.nvim 的 opts 机制传给 catppuccin.setup。
+		"code-2026-theme/nvim",
+		name = "code-2026",
+		priority = 1000,
+		lazy = false,
 		opts = {
-			-- 使用深色的 mocha 风味（本配置只维护这一套暗色）。
-			flavour = "mocha",
-			-- 全局透明背景，让编辑器与终端底色融合。
-			transparent_background = true,
-			-- 浮动窗口保持不透明（保证可读），但不填充实心底色，避免完全遮挡下层内容。
-			float = { transparent = false, solid = false },
-			-- 覆盖官方调色板，让主题色与配置中硬编码的颜色值一致。
-			color_overrides = {
-				-- 只改 mocha 这一套；其余风味保持官方取值。
-				mocha = {
-					-- 主背景，比官方 mocha 更深，并与 noice/notify 的背景色保持同值。
-					base = "#11111b",
-					-- 侧栏与浮动窗口底色，比 base 再深一层。
-					mantle = "#0d0d16",
-					-- 最深一层背景，用于需要强对比的区域（如状态栏）。
-					crust = "#080811",
-					-- 主强调色：浮动窗口边框；与 guides.lua 的代码块框线首色相同。
-					mauve = "#b4a0ff",
-					-- 次要强调色，保留官方 mocha 取值。
-					purple = "#c6a0f6",
-					-- teal 与 green 取同一个青绿色：新增标记、诊断正常、调试停留行共用它。
-					teal = "#5de4c7",
-					green = "#5de4c7",
-					-- 常规蓝色，作为信息类颜色，与其它模块的硬编码保持一致。
-					blue = "#89b4fa",
-					-- 偏青的天蓝，用于次级信息高亮。
-					sapphire = "#74c7ec",
-				},
+			background = "dark",
+			transparent = true,
+			styles = {
+				comments = { italic = false },
+				builtins = { italic = false },
+				floats = "transparent",
 			},
-			-- 在调色板基础上微调若干高亮组，集中处理透明与强调色。
-			custom_highlights = function(colors)
-				return {
-					-- 主窗口背景交给终端（NONE 表示不绘制背景）。
-					Normal = { bg = "NONE" },
-					-- 非当前窗口同样透明，多分屏时不出现底色差异。
-					NormalNC = { bg = "NONE" },
-					-- 符号列透明，Git/诊断标记直接浮在终端背景上。
-					SignColumn = { bg = "NONE" },
-					-- 缓冲区末尾的 ~ 行不绘制背景，视觉上更干净。
-					EndOfBuffer = { bg = "NONE" },
-					-- 普通文本不支持 blend；使用预混合紫色背景，同时保留原有语法前景色。
-					Visual = { bg = "#524a76" },
-					-- 分屏分隔线用 surface1：弱化存在感但仍可辨识。
-					WinSeparator = { fg = colors.surface1, bg = "NONE" },
-					-- 浮动窗口边框用 mauve、底色用 mantle，让浮层与编辑区区分开。
-					FloatBorder = { fg = colors.mauve, bg = colors.mantle },
-					-- 浮动窗口背景统一为 mantle，保证浮层内容可读。
-					NormalFloat = { bg = colors.mantle },
-					-- 新增行标记用 teal，与下面 gitsigns 的左侧竖条配合。
-					GitSignsAdd = { fg = colors.teal },
-					-- 诊断正常（Ok）也用 teal，正向状态统一一种颜色。
-					DiagnosticOk = { fg = colors.teal },
-					-- 调试停留行加粗，执行时便于一眼定位。
-					DapStopped = { fg = colors.teal, bold = true },
-				}
-			end,
+			-- 青绿色实线突出 Explorer、编辑区和分屏之间的边界。
+			highlights = {
+				WinSeparator = { fg = "#4ec9b0", bg = "NONE", bold = true },
+				VertSplit = { fg = "#4ec9b0", bg = "NONE", bold = true },
+				NeoTreeWinSeparator = { fg = "#4ec9b0", bg = "NONE", bold = true },
+				NeoTreeNormal = { bg = "NONE" },
+				NeoTreeNormalNC = { bg = "NONE" },
+				NeoTreeEndOfBuffer = { fg = "#555555", bg = "NONE" },
+			},
 		},
-		-- 自定义 config：lazy.nvim 会把上面的 opts 原样传入。
 		config = function(_, opts)
-			-- 应用调色板与自定义高亮。
-			require("catppuccin").setup(opts)
-			-- 显式激活 mocha，用户无需再手动执行 :colorscheme。
-			vim.cmd.colorscheme("catppuccin-mocha")
+			require("code-2026").setup(opts)
+			vim.cmd.colorscheme("dark-2026")
 		end,
 	},
 	-- 光标平滑拖尾：光标大范围跳动时更容易被眼睛追上；纯视觉，禁用不影响功能。
@@ -142,10 +98,10 @@ return {
 		"sphamba/smear-cursor.nvim",
 		event = "VeryLazy", -- 首屏渲染完成后再加载，避免动画拖慢启动
 		opts = {
-			-- 拖尾颜色与主题的 teal 强调色一致。
-			cursor_color = "#5de4c7",
-			-- 背景透明导致采样失败时的回退底色，等于 mocha 的 base。
-			transparent_bg_fallback_color = "#11111b",
+			-- 拖尾颜色与 Dark Modern 的 teal 强调色一致。
+			cursor_color = "#4ec9b0",
+			-- 背景透明导致采样失败时的回退底色，等于 Dark Modern 的 bg。
+			transparent_bg_fallback_color = "#121314",
 			-- 正常模式的跟随刚度：越大越紧跟光标。
 			stiffness = 0.8,
 			-- 拖尾刚度略低，形成轻微的滞后拖影。
@@ -173,8 +129,8 @@ return {
 		dependencies = { "nvim-tree/nvim-web-devicons" }, -- 文件名与文件类型需要 devicons 提供图标
 		opts = {
 			options = {
-				-- 复用 catppuccin 官方主题，配色与整体保持一致。
-				theme = "catppuccin-mocha",
+				-- 复用 Dark Modern 状态栏主题，配色与代码区保持一致。
+				theme = "code-2026",
 				-- 所有窗口共用底部一条状态栏，分屏时不再各自重复。
 				globalstatus = true,
 				-- 参考配置的斜切 Nerd Font 分隔符；比实心圆角占用更小。

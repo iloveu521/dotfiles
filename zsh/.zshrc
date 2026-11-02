@@ -174,3 +174,15 @@ export PATH="$HOME/.local/bin:$PATH"
 source ~/.config/zsh/profiles.zsh
 
 eval "$(starship init zsh)"
+
+# >>> VS Code Server download bypass >>>
+for _vscode_host in update.code.visualstudio.com vscode.download.prss.microsoft.com; do
+  case ",${no_proxy:-}," in
+    *",$_vscode_host,"*) ;;
+    *) no_proxy="${no_proxy:+$no_proxy,}$_vscode_host" ;;
+  esac
+done
+export no_proxy
+export NO_PROXY="$no_proxy"
+unset _vscode_host
+# <<< VS Code Server download bypass <<<

@@ -33,6 +33,7 @@ function M.setup()
   opt.timeoutlen = 300       -- 多键映射最多等待 300ms，leader 组合键响应更利落
   opt.splitright = true      -- :vsplit 新窗口开在右侧，符合从左到右的阅读顺序
   opt.splitbelow = true      -- :split 新窗口开在下方
+  opt.fillchars = { vert = '│', horiz = '─', horizup = '┴', horizdown = '┬', verthoriz = '├' } -- 用实线勾出分屏边缘，底色仍透明
   opt.termguicolors = true   -- 启用 24 位真彩色，主题才能按 hex 值精确渲染
   opt.cursorline = true      -- 高亮光标所在的整行，方便快速定位
   opt.scrolloff = 8          -- 光标距上下边缘不足 8 行就开始滚动，始终能看到上下文
