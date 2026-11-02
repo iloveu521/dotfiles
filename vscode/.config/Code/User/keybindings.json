@@ -68,6 +68,16 @@
 		"when": "textInputFocus && !suggestWidgetVisible && !inQuickOpen && !terminalFocus"
 	},
 	{
+		"key": "alt+j",
+		"command": "cursorLeft",
+		"when": "textInputFocus && !terminalFocus"
+	},
+	{
+		"key": "alt+l",
+		"command": "cursorRight",
+		"when": "textInputFocus && !terminalFocus"
+	},
+	{
 		"key": "alt+u",
 		"command": "cursorLineStart",
 		"when": "textInputFocus"

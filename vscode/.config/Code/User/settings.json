@@ -15,6 +15,16 @@
   "editor.formatOnPaste": true,
   "editor.formatOnSave": true,
   "vim.useSystemClipboard": true,
+  "vim.handleKeys": {
+  "<C-f>": false
+},
+  "vim.visualModeKeyBindings": [
+    { "before": ["<A-i>"], "after": ["g", "k"] },
+    { "before": ["<A-j>"], "after": ["h"] },
+    { "before": ["<A-k>"], "after": ["g", "j"] },
+    { "before": ["<A-l>"], "after": ["l"] },
+    { "before": ["j", "k"], "after": ["<Esc>"] }
+  ],
   "vim.insertModeKeyBindings": [
     {
       "before": ["j", "k"],
@@ -145,9 +155,7 @@
   "workbench.iconTheme": "vscode-celestial-magic-girl-icon-theme",
   "workbench.productIconTheme": "material-product-icons",
   "workbench.commandPalette.experimental.suggestCommands": true,
-  "workbench.activityBar.compact": true,
   "workbench.experimental.share.enabled": true,
-  "workbench.colorTheme": "aliens-liquid-glass-dark",
   "workbench.colorCustomizations": {
     "[Light+]": {
       "editor.background": "#FBFAFD",
@@ -738,6 +746,12 @@
   "terminal.integrated.cursorStyle": "line",
   "frosted-glass-theme.fakeMica.enabled": true,
   "frosted-glass-theme.fakeMica.url": "/usr/share/backgrounds/Monument_valley_by_orbitelambda.jpg",
-  "workbench.sideBar.location": "right",
-  "workbench.activityBar.location": "bottom"
+  "workbench.activityBar.compact": true,
+  "workbench.secondarySideBar.showLabels": false,
+  "workbench.activityBar.location": "bottom",
+  "workbench.colorTheme": "One Dark Pro Mix",
+  "chatgpt.reviewDelivery": "inline",
+  "chatgpt.composerEnterBehavior": "cmdIfMultiline",
+  "chatgpt.followUpQueueMode": "steer",
+  "workbench.sideBar.location": "right"
 }
