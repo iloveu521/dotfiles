@@ -18,6 +18,7 @@ function rosenv() {
       # is not installed, fall back to the only installed setup script.
       os_version="$(sed -n 's/^VERSION_ID="\{0,1\}\([^" ]*\)"\{0,1\}$/\1/p' /etc/os-release 2>/dev/null | head -n 1)"
       case "$os_version" in
+        26.04) expected_distro=lyrical ;;
         24.04) expected_distro=jazzy ;;
         22.04) expected_distro=humble ;;
         20.04) expected_distro=foxy ;;

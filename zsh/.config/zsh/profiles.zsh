@@ -4,6 +4,8 @@
 alias bat="batcat"
 alias utc='date -u +"%Y-%m-%dT%H:%M:%SZ"'
 alias cst='TZ=Asia/Shanghai date +"%Y-%m-%dT%H:%M:%S%:z"'
+alias cat="bat"
+alias cd="z"
 
 #################################
 #         Functions
