@@ -12,6 +12,10 @@
   "settingsSync.ignoredSettings": [],
 
   // editor
+  "editor.minimap.enabled": true,
+  "editor.minimap.side": "right",
+  "editor.minimap.showSlider": "always",
+  "editor.minimap.maxColumn": 100,
   "editor.accessibilityPageSize": 12,
   "editor.fontLigatures": true,
   "editor.fontFamily": "'JetBrains Mono', monospace",
@@ -36,7 +40,6 @@
   "editor.guides.indentation": true,
   "editor.guides.highlightActiveIndentation": true,
   "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
-  "editor.minimap.enabled": false,
   "editor.minimap.renderCharacters": false,
   "editor.renderWhitespace": "boundary",
   "editor.renderLineHighlight": "all",
@@ -69,7 +72,9 @@
   // vim 
   "vim.handleKeys": {
     "<C-b>": false,
-    "<C-f>": false
+    "<C-f>": false,
+    "<C-c>": false,
+    "<C-v>": false,
   },
   "vim.useSystemClipboard": true,
   "vim.visualModeKeyBindings": [
@@ -162,7 +167,7 @@
   "html.format.contentUnformatted": "",
   // terminal
   "terminal.integrated.inheritEnv": false,
-  "terminal.integrated.fontFamily": "'JetBrains Mono NL', monospace",
+  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', monospace",
   "terminal.integrated.initialHint": false,
   "terminal.integrated.minimumContrastRatio": 4.5,
   "terminal.integrated.fontSize": 14,
@@ -197,7 +202,7 @@
   "chat.unifiedAgentsBar.enabled": true,
   "claudeCode.preferredLocation": "panel",
   "claudeCode.disableLoginPrompt": true,
-  "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.nextEditSuggestions.enabled": true,
 
   // workbench 
   "workbench.editor.markdownDefaultEditorInAgentsWindow": true,
@@ -224,9 +229,21 @@
   "workbench.activityBar.compact": true,
   "workbench.secondarySideBar.showLabels": false,
   "workbench.activityBar.location": "bottom",
-  "workbench.colorTheme": "One Dark Pro Night Flat",
+  "workbench.colorTheme": "Dark+",
   "chatgpt.reviewDelivery": "inline",
   "chatgpt.composerEnterBehavior": "cmdIfMultiline",
   "chatgpt.followUpQueueMode": "steer",
-  "workbench.sideBar.location": "right"
+  "workbench.sideBar.location": "right",
+  "workbench.experimental.modernUIUppercaseViewHeaders": true,
+  "workbench.modernUIFrostedGlassOpacity": 60,
+  "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
+  "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
+  "chat.tools.terminal.autoApprove": {
+    "/^python3$/": true,
+    "/^printf '\\\\n\\.clangd files:\\\\n'$/": true,
+    "/^printf '\\\\nBuild roots in generated files:\\\\n'$/": true
+  },
+  "github.copilot.enable": {
+    "cpp": true
+  }
 }
