@@ -186,3 +186,29 @@ export no_proxy
 export NO_PROXY="$no_proxy"
 unset _vscode_host
 # <<< VS Code Server download bypass <<<
+
+# >>> BeiBei local proxy >>>
+# BeiBei (mixed-port 7892) only exposes its proxy while the client is running.
+# Export proxy vars only when the port is listening, and clear stale values
+# inherited from an earlier WSL/VS Code session when it is not, so direct
+# connections keep working with the proxy closed.
+if command -v nc >/dev/null 2>&1 && nc -z -w 1 127.0.0.1 7892 >/dev/null 2>&1; then
+  export http_proxy="http://127.0.0.1:7892"
+  export https_proxy="$http_proxy"
+  export HTTP_PROXY="$http_proxy"
+  export HTTPS_PROXY="$http_proxy"
+else
+  case "${http_proxy:-}${HTTP_PROXY:-}${https_proxy:-}${HTTPS_PROXY:-}" in
+    *127.0.0.1:7892*) unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ;;
+  esac
+fi
+for _bypass in localhost 127.0.0.1 ::1 api.deepseek.com update.code.visualstudio.com vscode.download.prss.microsoft.com .cn .local .hdu.edu.cn; do
+  case ",${no_proxy:-}," in
+    *",$_bypass,"*) ;;
+    *) no_proxy="${no_proxy:+$no_proxy,}$_bypass" ;;
+  esac
+done
+unset _bypass
+export no_proxy
+export NO_PROXY="$no_proxy"
+# <<< BeiBei local proxy <<<
