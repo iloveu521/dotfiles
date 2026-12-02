@@ -8,7 +8,7 @@ rainbow-delimiters.nvim（嵌套括号按层级上色）。目标是在不依赖
 加载时机：两者都按 Buffer 事件惰性加载（BufReadPre/BufNewFile 与
 BufReadPost/BufNewFile），只有打开或新建文件时才启动，不拖慢首屏。
 
-在整体配置中的地位：与 ui.lua 共用 Dark Modern 强调色（青绿 / 蓝 / 紫），
+在整体配置中的地位：与 ui.lua 共用 Dracula 强调色（青 / 粉 / 紫），
 属于纯显示层插件，不修改缓冲区内容。
 ]]
 
@@ -60,10 +60,10 @@ return {
         },
         -- 颜色按嵌套层级循环取用。
         style = {
-          -- 第 1 层：Dark Modern 青绿。
-          { fg = '#4ec9b0' },
-          -- 第 2 层：Dark Modern 紫色。
-          { fg = '#d2a8ff' },
+          -- 第 1 层：Dracula 青色。
+          { fg = '#8be9fd' },
+          -- 第 2 层：Dracula 紫色。
+          { fg = '#bd93f9' },
         },
         -- 复用上面的排除表，避免在浮层与终端里画框线。
         exclude_filetypes = excluded,
@@ -76,8 +76,8 @@ return {
         use_treesitter = false,
         -- 每层一根竖线（数组形式表示按层循环取用字符）。
         chars = { '│' },
-        -- 用低对比度的 surface0 灰：作为背景参考而不抢视线。
-        style = { '#313244' },
+        -- 用低对比度的 Dracula 灰：作为背景参考而不抢视线。
+        style = { '#44475a' },
         -- 光标停留 80ms 后再重绘，减少频繁移动时的开销。
         delay = 80,
         -- 同样复用排除表。
@@ -94,8 +94,8 @@ return {
     opts = {
       -- 按嵌套层级循环使用的高亮组名，由下面的 config 注册。
       highlight = {
-        -- 顺序即层级顺序：蓝 -> 紫 -> 青 -> 绿，用尽后从头循环。
-        'RainbowDelimiterBlue',
+        -- 顺序即层级顺序：粉 -> 紫 -> 青 -> 绿，用尽后从头循环。
+        'RainbowDelimiterPink',
         'RainbowDelimiterViolet',
         'RainbowDelimiterCyan',
         'RainbowDelimiterGreen',
@@ -103,16 +103,16 @@ return {
     },
     -- 自定义 config：先注册高亮组再 setup，保证首帧就有颜色。
     config = function(_, opts)
-      -- 把四个高亮组映射到 Dark Modern 调色板，与主题保持一致。
+      -- 把四个高亮组映射到 Dracula 调色板，与主题保持一致。
       local colors = {
-        -- Dark Modern 蓝色。
-        RainbowDelimiterBlue = '#79c0ff',
-        -- Dark Modern 紫色。
-        RainbowDelimiterViolet = '#d2a8ff',
-        -- Dark Modern 青绿。
-        RainbowDelimiterCyan = '#4ec9b0',
-        -- Dark Modern 绿色。
-        RainbowDelimiterGreen = '#7ee787',
+        -- Dracula 粉色。
+        RainbowDelimiterPink = '#ff79c6',
+        -- Dracula 紫色。
+        RainbowDelimiterViolet = '#bd93f9',
+        -- Dracula 青色。
+        RainbowDelimiterCyan = '#8be9fd',
+        -- Dracula 绿色。
+        RainbowDelimiterGreen = '#50fa7b',
       }
       -- 遍历映射表，逐个注册高亮组。
       for group, color in pairs(colors) do

@@ -3,7 +3,7 @@
   "git.openRepositoryInParentFolders": "never",
   
   // window
-  "window.zoomLevel": 1,
+  "window.zoomLevel": 2,
   "window.titleBarStyle": "custom",
   "window.commandCenter": true,
 
@@ -12,6 +12,25 @@
   "settingsSync.ignoredSettings": [],
 
   // editor
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": [
+          "keyword",
+          "storage"
+        ],
+        "settings": {
+          "fontStyle": "italic"
+        }
+      },
+      {
+        "scope": "comment",
+        "settings": {
+          "fontStyle": "italic"
+        }
+      }
+    ]
+  },
   "editor.minimap.enabled": true,
   "editor.minimap.side": "right",
   "editor.minimap.showSlider": "always",
@@ -19,14 +38,14 @@
   "editor.accessibilityPageSize": 12,
   "editor.fontLigatures": true,
   "editor.fontFamily": "'JetBrains Mono', monospace",
-  "editor.fontSize": 15,
+  "editor.fontSize": 14,
   "editor.letterSpacing": 0.5,
   "editor.lineHeight": 1.4,
   "editor.formatOnType": true,
   "editor.formatOnPaste": true,
   "editor.formatOnSave": true,
   "editor.mouseWheelZoom": true,
-  "editor.tabSize": 2,
+  "editor.tabSize": 4,
   "editor.unicodeHighlight.nonBasicASCII": false,
   "editor.fontWeight": "450",
   "editor.cursorBlinking": "expand",
@@ -49,14 +68,15 @@
   "editor.padding.bottom": 16,
   "editor.roundedSelection": true,
   "editor.defaultFormatter": "xaver.clang-format",
+  "C_Cpp.intelliSenseEngine": "disabled",
   "[cpp]": {
     "editor.defaultFormatter": "xaver.clang-format",
-    "editor.tabSize": 2,
+    "editor.tabSize": 4,
     "editor.insertSpaces": true
   },
   "[c]": {
     "editor.defaultFormatter": "xaver.clang-format",
-    "editor.tabSize": 2,
+    "editor.tabSize": 4,
     "editor.insertSpaces": true
   },
   "[python]": {
@@ -152,7 +172,7 @@
   ],
 
   // clang-format
-  "clang-format.style": "Google",
+  "clang-format.style": "LLVM",
   "clang-format.executable": "/usr/bin/clang-format",
   "clangd.path": "/usr/bin/clangd",
   
@@ -205,7 +225,7 @@
   "github.copilot.nextEditSuggestions.enabled": true,
 
   // workbench 
-  "workbench.editor.markdownDefaultEditorInAgentsWindow": true,
+  "workbench.editor.markdownDefaultEditorInAgentsWindow": "on",
   "workbench.editorAssociations": {
     "*.copilotmd": "vscode.markdown.preview.editor",
     "*.md": "vscode.markdown.preview.editor"
@@ -229,11 +249,10 @@
   "workbench.activityBar.compact": true,
   "workbench.secondarySideBar.showLabels": false,
   "workbench.activityBar.location": "bottom",
-  "workbench.colorTheme": "Dark+",
+  "workbench.colorTheme": "Dracula Theme",
   "chatgpt.reviewDelivery": "inline",
   "chatgpt.composerEnterBehavior": "cmdIfMultiline",
   "chatgpt.followUpQueueMode": "steer",
-  "workbench.sideBar.location": "right",
   "workbench.experimental.modernUIUppercaseViewHeaders": true,
   "workbench.modernUIFrostedGlassOpacity": 60,
   "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
@@ -243,7 +262,33 @@
     "/^printf '\\\\n\\.clangd files:\\\\n'$/": true,
     "/^printf '\\\\nBuild roots in generated files:\\\\n'$/": true
   },
-  "github.copilot.enable": {
-    "cpp": true
-  }
+  "github.copilot.enable": {},
+  "debug.breakpointsView.presentation": "tree",
+  "git.autofetch": true,
+  "neonGlow.brightness": 0,
+  "neonGlow.glowLayers": 3,
+  "neonGlow.maxBlur": 36,
+  "neonGlow.cursorTrail": 45,
+  "neonGlow.saveShake": 0,
+  "neonGlow.findGlow": 18,
+  "neonGlow.selectionGlow": 12,
+  "neonGlow.occurrenceGlow": 10,
+  "neonGlow.gutterGlow": 8,
+  "neonGlow.bracketMatchGlow": 10,
+  "neonGlow.squiggleGlow": 5,
+  "neonGlow.diffGlow": 10,
+  "neonGlow.lineHighlightGlow": 8,
+  "neonGlow.breakpointGlow": 8,
+  "neonGlow.snippetGlow": 8,
+  "neonGlow.renameGlow": 12,
+  "neonGlow.terminalGlow": 8,
+  "neonGlow.breathe": 2400,
+  "neonGlow.caretArc": "arc",
+  "neonGlow.caretArcMinJump": 5,
+  "neonGlow.caretArcDuration": 300,
+  "neonGlow.caretArcOnDrag": false,
+  "python.analysis.typeCheckingMode": "standard",
+  "animations.Enabled": true,
+  "python.terminal.shellIntegration.enabled": false,
+  "animations.CursorAnimation": true
 }

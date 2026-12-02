@@ -186,3 +186,7 @@ export no_proxy
 export NO_PROXY="$no_proxy"
 unset _vscode_host
 # <<< VS Code Server download bypass <<<
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/gelpup/.local/bin:$PATH"
