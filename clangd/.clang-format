@@ -1,0 +1,95 @@
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: Latest
+
+# ----------------------------------------
+# Indentation
+# ----------------------------------------
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+IndentPPDirectives: None
+
+# ----------------------------------------
+# Line wrapping
+# ----------------------------------------
+ColumnLimit: 100
+BreakBeforeBinaryOperators: None
+AlignOperands: Align
+BreakBeforeTernaryOperators: true
+
+# ----------------------------------------
+# Braces
+# ----------------------------------------
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+
+# ----------------------------------------
+# Pointers and references
+# ----------------------------------------
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+# ----------------------------------------
+# Parameters and arguments
+# ----------------------------------------
+BinPackArguments: false
+BinPackParameters: OnePerLine
+
+# ----------------------------------------
+# Constructors
+# ----------------------------------------
+BreakConstructorInitializers: BeforeColon
+ConstructorInitializerIndentWidth: 4
+
+# ----------------------------------------
+# Spaces
+# ----------------------------------------
+SpaceBeforeParens: ControlStatements
+SpaceBeforeAssignmentOperators: true
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpacesInContainerLiterals: false
+SpaceAfterCStyleCast: false
+SpaceBeforeCpp11BracedList: false
+
+# ----------------------------------------
+# Includes
+# ----------------------------------------
+SortIncludes:
+  Enabled: true
+  IgnoreCase: false
+IncludeBlocks: Regroup
+
+IncludeCategories:
+  - Regex: '^<.*>'
+    Priority: 1
+  - Regex: '^".*"'
+    Priority: 2
+
+# ----------------------------------------
+# Namespace
+# ----------------------------------------
+NamespaceIndentation: None
+FixNamespaceComments: true
+CompactNamespaces: false
+
+# ----------------------------------------
+# Comments
+# ----------------------------------------
+ReflowComments: Always
+AlignTrailingComments: true
+
+# ----------------------------------------
+# Misc
+# ----------------------------------------
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+SortUsingDeclarations: LexicographicNumeric

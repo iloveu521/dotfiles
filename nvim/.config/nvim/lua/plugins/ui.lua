@@ -1,17 +1,17 @@
 --[[
 lua/plugins/ui.lua — 界面外观类插件 spec
 
-范围：配色 Dark Modern、光标拖尾 smear-cursor、图标 nvim-web-devicons、状态栏
+范围：配色 Dracula、光标拖尾 smear-cursor、图标 nvim-web-devicons、状态栏
 lualine、标签栏 bufferline、按键提示 which-key，以及消息系统 nvim-notify + noice。
 
 加载时机：本文件在启动时被 plugins/init.lua require，但自身只返回 spec 表。
-Dark Modern 用 lazy = false + priority = 1000 强制最先 setup 并立即生效；
+Dracula 用 lazy = false + priority = 1000 强制最先 setup 并立即生效；
 smear-cursor / lualine / bufferline / which-key / noice 用 event = 'VeryLazy'，
 首屏渲染完成后才加载；nvim-web-devicons、nui、nvim-notify 用 lazy = true，
 等别的插件依赖它们时再加载。
 
 在整体配置中的地位：纯显示层，不参与补全/LSP 等功能逻辑；分隔线和 guides.lua
-共用 Dark Modern 的青绿、蓝紫强调色。
+共用 Dracula 的青色、紫色强调色。
 ]]
 
 -- lualine 自定义组件：把 core.project 识别到的项目渲染成“图标 + 名称”。
@@ -64,33 +64,28 @@ local statusline_diff = {
 
 -- 以下是本模块的插件 spec 列表，交给 lazy.nvim 调度。
 return {
-	-- 配色主题：使用 VS Code Dark Modern，并让整个 TUI 透出终端 Acrylic。
+	-- 配色主题：与 VS Code 的 Dracula Theme 对齐，保留终端透明背景。
 	{
-		"code-2026-theme/nvim",
-		name = "code-2026",
+		"Mofiqul/dracula.nvim",
 		priority = 1000,
 		lazy = false,
 		opts = {
-			background = "dark",
-			transparent = true,
-			styles = {
-				comments = { italic = false },
-				builtins = { italic = false },
-				floats = "transparent",
-			},
-			-- 青绿色实线突出 Explorer、编辑区和分屏之间的边界。
-			highlights = {
-				WinSeparator = { fg = "#4ec9b0", bg = "NONE", bold = true },
-				VertSplit = { fg = "#4ec9b0", bg = "NONE", bold = true },
-				NeoTreeWinSeparator = { fg = "#4ec9b0", bg = "NONE", bold = true },
+			transparent_bg = true,
+			italic_comment = false,
+			-- 青色实线突出 Explorer、编辑区和分屏之间的边界。
+			overrides = {
+				WinSeparator = { fg = "#8be9fd", bg = "NONE", bold = true },
+				VertSplit = { fg = "#8be9fd", bg = "NONE", bold = true },
+				NeoTreeWinSeparator = { fg = "#8be9fd", bg = "NONE", bold = true },
+				NormalFloat = { bg = "NONE" },
 				NeoTreeNormal = { bg = "NONE" },
 				NeoTreeNormalNC = { bg = "NONE" },
-				NeoTreeEndOfBuffer = { fg = "#555555", bg = "NONE" },
+				NeoTreeEndOfBuffer = { fg = "#6272a4", bg = "NONE" },
 			},
 		},
 		config = function(_, opts)
-			require("code-2026").setup(opts)
-			vim.cmd.colorscheme("dark-2026")
+			require("dracula").setup(opts)
+			vim.cmd.colorscheme("dracula")
 		end,
 	},
 	-- 光标平滑拖尾：光标大范围跳动时更容易被眼睛追上；纯视觉，禁用不影响功能。
@@ -98,10 +93,10 @@ return {
 		"sphamba/smear-cursor.nvim",
 		event = "VeryLazy", -- 首屏渲染完成后再加载，避免动画拖慢启动
 		opts = {
-			-- 拖尾颜色与 Dark Modern 的 teal 强调色一致。
-			cursor_color = "#4ec9b0",
-			-- 背景透明导致采样失败时的回退底色，等于 Dark Modern 的 bg。
-			transparent_bg_fallback_color = "#121314",
+			-- 拖尾颜色与 Dracula 的 cyan 强调色一致。
+			cursor_color = "#8be9fd",
+			-- 背景透明导致采样失败时的回退底色，等于 Dracula 的 bg。
+			transparent_bg_fallback_color = "#282a36",
 			-- 正常模式的跟随刚度：越大越紧跟光标。
 			stiffness = 0.8,
 			-- 拖尾刚度略低，形成轻微的滞后拖影。
@@ -129,8 +124,8 @@ return {
 		dependencies = { "nvim-tree/nvim-web-devicons" }, -- 文件名与文件类型需要 devicons 提供图标
 		opts = {
 			options = {
-				-- 复用 Dark Modern 状态栏主题，配色与代码区保持一致。
-				theme = "code-2026",
+				-- 复用 Dracula 状态栏主题，配色与代码区保持一致。
+				theme = "dracula-nvim",
 				-- 所有窗口共用底部一条状态栏，分屏时不再各自重复。
 				globalstatus = true,
 				-- 参考配置的斜切 Nerd Font 分隔符；比实心圆角占用更小。
@@ -230,7 +225,7 @@ return {
 		-- background_colour 与主题 base 同值；
 		-- render = 'compact' 用紧凑排版少占屏；
 		-- stages = 'fade_in_slide_out' 淡入滑出，提示更柔和。
-		opts = { background_colour = "#11111b", render = "compact", stages = "fade_in_slide_out" },
+		opts = { background_colour = "#282a36", render = "compact", stages = "fade_in_slide_out" },
 	},
 	-- 消息与命令行界面：替代默认的 cmdline 与消息区，统一成居中浮窗。
 	{

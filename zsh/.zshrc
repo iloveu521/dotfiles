@@ -187,6 +187,7 @@ export NO_PROXY="$no_proxy"
 unset _vscode_host
 # <<< VS Code Server download bypass <<<
 
+
 # >>> BeiBei local proxy >>>
 # BeiBei (mixed-port 7892) only exposes its proxy while the client is running.
 # Export proxy vars only when the port is listening, and clear stale values
@@ -212,3 +213,8 @@ unset _bypass
 export no_proxy
 export NO_PROXY="$no_proxy"
 # <<< BeiBei local proxy <<<
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/gelpup/.local/bin:$PATH"
+
